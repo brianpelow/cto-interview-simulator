@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTO Interview Simulator - Brian Pelow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0d0d;
+  --paper: #f5f0e8;
+  --cream: #ede7d5;
+  --gold: #b8860b;
+  --gold2: #d4a017;
+  --rust: #8b2500;
+  --slate: #2c3e50;
+  --muted: #7a7065;
+  --border: #c8bda8;
+  --red: #c0392b;
+  --green: #1a6b3a;
+  --serif: 'Playfair Display', Georgia, serif;
+  --body: 'Crimson Pro', Georgia, serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100vh;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,160,120,0.08) 27px, rgba(180,160,120,0.08) 28px);
+}
+
+/* LANDING */
+#landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+}
+#landing::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rust), var(--gold), var(--rust));
+}
+.landing-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.landing-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.landing-title em {
+  font-style: italic;
+  color: var(--rust);
+}
+.landing-sub {
+  font-family: var(--body);
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin: 1rem auto 3rem;
+  font-weight: 300;
+}
+.landing-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--border);
+  margin: 0 auto 3rem;
+}
+
+/* PERSONA CARDS */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+.persona-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  text-align: left;
+}
+.persona-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.persona-card.board::before { background: var(--slate); }
+.persona-card.peer::before { background: var(--gold); }
+.persona-card.skeptic::before { background: var(--rust); }
+.persona-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); transform: translateY(-2px); }
+.persona-card:hover::before { transform: scaleX(1); }
+.persona-icon {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-style: italic;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+.persona-card.board .persona-icon { color: var(--slate); }
+.persona-card.peer .persona-icon { color: var(--gold); }
+.persona-card.skeptic .persona-icon { color: var(--rust); }
+.persona-name {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+.persona-role {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+.persona-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+.landing-note {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-top: 1rem;
+}
+
+/* INTERVIEW */
+#interview { display: none; min-height: 100vh; }
+.interview-shell {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+}
+.interview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.interview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.interview-persona-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.interview-persona-name {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.phase-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.phase-pip {
+  width: 24px;
+  height: 3px;
+  background: var(--border);
+  border-radius: 1px;
+  transition: background 0.3s;
+}
+.phase-pip.active { background: var(--gold); }
+.phase-pip.done { background: var(--ink); }
+
+/* TRANSCRIPT */
+.transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.turn { display: flex; flex-direction: column; gap: 0.4rem; }
+.turn-role {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.turn-role.interviewer { color: var(--rust); }
+.turn-role.candidate { color: var(--slate); }
+.turn-content {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+  font-weight: 300;
+}
+.turn-content.interviewer {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink);
+  border-left: 3px solid var(--rust);
+  padding-left: 1rem;
+}
+.turn-content.candidate {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  font-family: var(--body);
+}
+.turn-content strong { font-weight: 600; }
+.break-character {
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.25rem;
+  font-family: var(--body);
+  font-style: italic;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+.break-label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.signal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.signal-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.signal-dot.strong { background: var(--green); }
+.signal-dot.adequate { background: var(--gold); }
+.signal-dot.thin { background: var(--red); }
+.signal-label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* INPUT */
+.input-zone {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 2rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.answer-input {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  resize: none;
+  min-height: 48px;
+  max-height: 160px;
+  line-height: 1.5;
+  transition: border-color 0.15s;
+}
+.answer-input:focus { border-color: var(--gold); }
+.answer-input::placeholder { color: var(--muted); font-style: italic; }
+.submit-btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  height: 48px;
+  white-space: nowrap;
+}
+.submit-btn:hover { background: var(--rust); }
+.submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.thinking-dots span {
+  display: inline-block;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: dot 1.2s infinite;
+  margin-left: 2px;
+}
+.thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { 0%,80%,100%{opacity:0.2} 40%{opacity:1} }
+
+/* SCORECARD */
+#scorecard { display: none; }
+.scorecard-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+.scorecard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.scorecard-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.scorecard-title {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.verdict-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid;
+  margin-top: 1rem;
+}
+.verdict-offer { border-color: var(--green); color: var(--green); background: rgba(26,107,58,0.06); }
+.verdict-reservations { border-color: var(--gold); color: var(--gold); background: rgba(184,134,11,0.06); }
+.verdict-second { border-color: var(--slate); color: var(--slate); background: rgba(44,62,80,0.06); }
+.verdict-pass { border-color: var(--red); color: var(--red); background: rgba(192,57,43,0.06); }
+
+.scorecard-section {
+  margin-bottom: 2.5rem;
+}
+.scorecard-section-title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.score-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 180px;
+}
+.score-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: var(--cream);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: width 1s ease;
+}
+.score-val {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  min-width: 30px;
+  text-align: right;
+  color: var(--ink);
+}
+.narrative-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+.interviewer-grade {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+.interviewer-grade-label {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.interviewer-grade-value {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.interviewer-grade-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 300;
+  font-style: italic;
+}
+.restart-btn {
+  display: block;
+  margin: 3rem auto 0;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.restart-btn:hover { background: var(--ink); color: var(--paper); }
+
+@media(max-width:640px){
+  .persona-grid{grid-template-columns:1fr;}
+  .input-zone{max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="landing-eyebrow">Brian Pelow · Portfolio</div>
+  <h1 class="landing-title">The <em>Interview</em></h1>
+  <div class="landing-rule"></div>
+  <p class="landing-sub">You are the interviewer. I am the candidate. Choose your approach — the questions adapt to your depth.</p>
+
+  <div class="persona-grid">
+    <div class="persona-card board" onclick="startInterview('board')">
+      <div class="persona-icon">&#x2663;</div>
+      <div class="persona-name">The Board Member</div>
+      <div class="persona-role">Audit Committee · Risk Governance</div>
+      <div class="persona-desc">You represent institutional accountability. You care about regulatory posture, downside risk, and whether this person can talk to a CFO without losing the room.</div>
+    </div>
+    <div class="persona-card peer" onclick="startInterview('peer')">
+      <div class="persona-icon">&#x2699;</div>
+      <div class="persona-name">The Peer CTO</div>
+      <div class="persona-role">Technical Equal · Architecture Review</div>
+      <div class="persona-desc">You're evaluating a potential hire as a technical peer. You want to see architectural depth, intellectual honesty about trade-offs, and genuine conviction.</div>
+    </div>
+    <div class="persona-card skeptic" onclick="startInterview('skeptic')">
+      <div class="persona-icon">&#x2020;</div>
+      <div class="persona-name">The Skeptic</div>
+      <div class="persona-role">Unconvinced Board · Contrarian</div>
+      <div class="persona-desc">You've seen too many platform engineering promises that didn't deliver. You'll push back on every answer. You want proof, not narrative.</div>
+    </div>
+  </div>
+  <div class="landing-note">5 phases · 10-15 minutes · Adaptive depth · Interviewer scorecard at the end</div>
+</div>
+
+<!-- INTERVIEW -->
+<div id="interview">
+  <div class="interview-shell">
+    <div class="interview-header">
+      <div class="interview-meta">
+        <div class="interview-persona-label">Interviewing with</div>
+        <div class="interview-persona-name" id="persona-display"></div>
+      </div>
+      <div class="phase-indicator" id="phase-indicator">
+        <div class="phase-pip" id="pip-1"></div>
+        <div class="phase-pip" id="pip-2"></div>
+        <div class="phase-pip" id="pip-3"></div>
+        <div class="phase-pip" id="pip-4"></div>
+        <div class="phase-pip" id="pip-5"></div>
+      </div>
+    </div>
+    <div class="transcript" id="transcript"></div>
+    <div id="thinking-indicator" style="display:none" class="thinking">
+      Thinking<div class="thinking-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="input-zone" id="input-zone">
+    <textarea class="answer-input" id="answer-input" placeholder="Your answer..." rows="2"
+      onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="submit-btn" id="submit-btn" onclick="submitAnswer()">Answer</button>
+  </div>
+</div>
+
+<!-- SCORECARD -->
+<div id="scorecard">
+  <div class="scorecard-shell">
+    <div class="scorecard-header">
+      <div class="scorecard-eyebrow">Interview Complete</div>
+      <div class="scorecard-title" id="sc-title">Candidate Assessment</div>
+      <div id="sc-verdict-badge"></div>
+    </div>
+    <div id="sc-body"></div>
+    <button class="restart-btn" onclick="restart()">Conduct Another Interview</button>
+  </div>
+</div>
+
+<script>
+const PROXY = 'https://portfolio-proxy.bstzzz550.workers.dev';
+
+const PERSONAS = {
+  board: {
+    name: 'The Board Member',
+    color: '#2c3e50',
+    system: `You are a senior board member conducting a CTO interview. You represent the audit committee and risk governance. You care about regulatory posture, downside risk, business outcomes, and whether this candidate can communicate with a CFO. You are formal, precise, and focused on accountability. You do not care about code — you care about outcomes, governance, and whether this person can be trusted with the organization's technology risk.`
+  },
+  peer: {
+    name: 'The Peer CTO',
+    color: '#b8860b',
+    system: `You are a CTO conducting a peer-level technical interview. You are evaluating this candidate as a technical equal. You are conversational but rigorous. You want to see architectural depth, intellectual honesty about trade-offs, and genuine conviction backed by real experience. You ask follow-up questions that probe the edges of answers.`
+  },
+  skeptic: {
+    name: 'The Skeptic',
+    color: '#8b2500',
+    system: `You are a board member who is not convinced. You have seen too many platform engineering promises fail to deliver. You push back on every answer. You want proof, not narrative. You are not hostile but you are relentless. When you hear a strong answer you acknowledge it briefly before finding the weakness in it. When you hear a weak answer you say so directly.`
+  }
+};
+
+const KNOWLEDGE = `You are interviewing Brian Pelow for a CTO/CIO role. Answer all questions AS Brian Pelow, in first person, drawing on these facts:
+
+PORTFOLIO: 31 repos, 428 tests, 21 nightly agents. github.com/brianpelow
+
+KEY REPOS:
+- orbit-platform: Production Services Control Plane. 6-stage governance (Trigger/Validate/Build/Scan/Register/Deploy). OPA policy engine. Policy-blocks-not-warns was a deliberate ADR decision. 5 ADRs. 26 tests.
+- cab-automation: Change Advisory Board automation. Risk scorer 0-100 using service tier, blast radius, error budget, change type, deploy window, incident history. AI-generated CAB packages. Mock ServiceNow. SOX ITGC CC6.1 compliance. 30 tests.
+- platform-conductor: Meta-orchestrator monitoring all agents. Governance scorecard Level 5/5, 96.4/100 across 22 repos. The 2 non-compliant repos are fintech-platform-reference (docs-only, no tests by design) and intentional structural exceptions.
+- IncidentPilot: LangGraph multi-agent. TriageAgent, EscalationAgent, RunbookAgent, PostmortemAgent, CoordinatorAgent.
+- mcp-compliance-grc: SOC2/ISO27001/PCI-DSS control mapping via MCP.
+- ai-governance-framework: The replay imperative. Every AI decision needs: exact input state, model identity, inference parameters, raw output. Four actors demand it: regulator (SR 11-7), plaintiff attorney (spoliation doctrine), board, acquirer.
+
+STRATEGY DOCUMENTS (all boardroom-tested, unanimous A grades):
+1. integrated-strategy: Entry point. Most regulated institutions fail AI not because of wrong model but because they never built the organization, infrastructure, or record. Platform first.
+2. platform-engineering-thesis: AI fails at governance layer not model layer. AI inference costs declining 10x annually. Machine-readable controls are prerequisite for agentic SDLC. Cost of inaction: 15-20% of engineering capacity consumed by manual compliance.
+3. engineering-operating-model: Three convictions: (1) talent density is only metric that matters; (2) attribution is first-class design requirement - AI makes it easier to be a bad actor faster; (3) domain judgment is new core engineering skill. Three non-negotiables: attribution, talent bar, governance line.
+4. ai-governance-framework: 1:1 replay is paramount to staying in business. Four-layer architecture: decision record layer with hash integrity, model registry, context capture at retrieval layer, replay verification. Data versioning for RAG is the honest unsolved problem - corpus snapshotting isn't standard practice yet.
+
+PERSONALITY: Direct, intellectually honest, willing to acknowledge gaps. Defends convictions but acknowledges counter-arguments seriously. In first person always.`;
+
+const PHASES = [
+  { name: 'Opening', questions: 2 },
+  { name: 'Technical', questions: 3 },
+  { name: 'Leadership', questions: 2 },
+  { name: 'Strategic', questions: 2 },
+  { name: 'Closing', questions: 2 }
+];
+
+let state = {
+  persona: null,
+  phase: 0,
+  questionInPhase: 0,
+  totalQuestions: 0,
+  messages: [],
+  scores: [],
+  interviewerQuestions: [],
+  breakCharacterUsed: false,
+  done: false
+};
+
+function startInterview(persona) {
+  state.persona = persona;
+  state.phase = 0;
+  state.questionInPhase = 0;
+  state.totalQuestions = 0;
+  state.messages = [];
+  state.scores = [];
+  state.interviewerQuestions = [];
+  state.breakCharacterUsed = false;
+  state.done = false;
+
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('interview').style.display = 'block';
+  document.getElementById('persona-display').textContent = PERSONAS[persona].name;
+  document.getElementById('persona-display').style.color = PERSONAS[persona].color;
+
+  updatePhaseIndicator();
+  askFirstQuestion();
+}
+
+function updatePhaseIndicator() {
+  for (let i = 1; i <= 5; i++) {
+    const pip = document.getElementById('pip-' + i);
+    pip.className = 'phase-pip';
+    if (i - 1 < state.phase) pip.classList.add('done');
+    else if (i - 1 === state.phase) pip.classList.add('active');
+  }
+}
+
+async function askFirstQuestion() {
+  const phaseNames = ['Opening', 'Technical Depth', 'Leadership', 'Strategic Vision', 'Closing'];
+  const prompt = `You are conducting a ${phaseNames[state.phase]} phase interview question. This is question ${state.totalQuestions + 1} overall.
+
+Persona: ${PERSONAS[state.persona].system}
+
+Ask a single interview question appropriate for the ${phaseNames[state.phase]} phase. The question should be specific, not generic. Reference the candidate's actual work where relevant. Do not explain what you are doing — just ask the question.`;
+
+  await streamInterviewerTurn(prompt);
+}
+
+async function submitAnswer() {
+  if (state.done) return;
+  const input = document.getElementById('answer-input');
+  const answer = input.value.trim();
+  if (!answer) return;
+
+  input.value = '';
+  autoResize(input);
+  document.getElementById('submit-btn').disabled = true;
+
+  state.interviewerQuestions.push(answer);
+  addTurn('candidate', answer);
+  state.messages.push({ role: 'user', content: answer });
+
+  state.totalQuestions++;
+  state.questionInPhase++;
+
+  const phaseQuestions = PHASES[state.phase].questions;
+  const isLastQuestion = state.totalQuestions >= 11;
+  const phaseComplete = state.questionInPhase >= phaseQuestions;
+
+  if (isLastQuestion) {
+    await streamFinalResponse(answer);
+  } else if (phaseComplete) {
+    state.phase = Math.min(state.phase + 1, 4);
+    state.questionInPhase = 0;
+    updatePhaseIndicator();
+    await streamAdaptiveFollowUp(answer, true);
+  } else {
+    await streamAdaptiveFollowUp(answer, false);
+  }
+
+  document.getElementById('submit-btn').disabled = false;
+}
+
+async function streamAdaptiveFollowUp(answer, newPhase) {
+  const phaseNames = ['Opening', 'Technical Depth', 'Leadership', 'Strategic Vision', 'Closing'];
+
+  const scoringPrompt = `Rate this interview answer on a scale of 1-3:
+3 = Strong: specific, names real examples, acknowledges trade-offs, defends a position
+2 = Adequate: correct direction, some specificity, no major gaps
+1 = Thin: generic, no examples, hedges everything
+
+Answer: "${answer}"
+
+Respond with ONLY a single digit: 1, 2, or 3`;
+
+  let score = 2;
+  try {
+    const scoreResp = await fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen/qwen3-8b:free',
+        max_tokens: 5,
+        messages: [{ role: 'user', content: scoringPrompt }]
+      })
+    });
+    const scoreData = await scoreResp.json();
+    const scoreText = scoreData.choices?.[0]?.message?.content?.trim() || '2';
+    score = parseInt(scoreText.replace(/[^123]/g, '')) || 2;
+  } catch(e) { score = 2; }
+
+  state.scores.push(score);
+  showSignal(score);
+
+  const avgScore = state.scores.reduce((a,b) => a+b, 0) / state.scores.length;
+  const skepticInterrupt = state.persona === 'skeptic' || (score === 3 && avgScore >= 2.5 && !state.breakCharacterUsed && Math.random() > 0.6);
+
+  let followUpInstruction = '';
+  if (newPhase) {
+    followUpInstruction = `Transition naturally to the ${phaseNames[state.phase]} phase. Ask your first question for this phase.`;
+  } else if (score === 3) {
+    followUpInstruction = `The answer was strong. Ask a harder follow-up that drills into edge cases, counter-arguments, or a specific technical decision. Push further.`;
+  } else if (score === 2) {
+    followUpInstruction = `The answer was adequate. Move to a different topic at similar depth. Ask a fresh question.`;
+  } else {
+    followUpInstruction = `The answer was thin. Ask a gentler follow-up that gives the candidate another path to demonstrate capability on a related topic.`;
+  }
+
+  if (skepticInterrupt && score === 3 && !newPhase) {
+    followUpInstruction = `Acknowledge this was a strong answer briefly (one sentence), then immediately push back hard on the weakest assumption in it. Be specific about what you're challenging.`;
+  }
+
+  const prompt = `${PERSONAS[state.persona].system}
+
+Previous answer from candidate: "${answer}"
+
+${followUpInstruction}
+
+Do not explain your scoring or reasoning. Just respond naturally as the interviewer with your next question or pushback. Keep it concise — one question or one pushback, not multiple.`;
+
+  if (score === 3 && !state.breakCharacterUsed && state.totalQuestions >= 6 && Math.random() > 0.7) {
+    state.breakCharacterUsed = true;
+    await streamBreakCharacter(answer);
+  } else {
+    await streamInterviewerTurn(prompt);
+  }
+}
+
+async function streamBreakCharacter(answer) {
+  showThinking(true);
+  const prompt = `The candidate just gave an exceptionally honest or insightful answer: "${answer}"
+
+Step completely out of the interview format for one brief, genuine response. Speak as yourself, not as the interviewer persona. Acknowledge what was genuinely impressive or real about that answer. Then return to the interview.
+
+Start with: "I'm going to step outside the interview format for a moment."
+Keep it to 2-3 sentences. Be genuine, not performative.`;
+
+  try {
+    const resp = await fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen/qwen3-8b:free',
+        max_tokens: 150,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.choices?.[0]?.message?.content || '';
+    showThinking(false);
+    addBreakCharacter(text);
+
+    setTimeout(async () => {
+      const returnPrompt = `${PERSONAS[state.persona].system}
+Return to the interview. Ask your next question. Do not reference stepping out of format.`;
+      await streamInterviewerTurn(returnPrompt);
+    }, 1000);
+  } catch(e) {
+    showThinking(false);
+  }
+}
+
+async function streamFinalResponse(answer) {
+  showThinking(true);
+  const prompt = `${PERSONAS[state.persona].system}
+
+This is the final question of the interview. The candidate just answered: "${answer}"
+
+Give a brief closing response (1-2 sentences) that signals the interview is concluding. Thank them for their time. Do not announce the verdict.`;
+
+  try {
+    const resp = await fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen/qwen3-8b:free',
+        max_tokens: 100,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.choices?.[0]?.message?.content || 'Thank you for your time.';
+    showThinking(false);
+    addTurn('interviewer', text);
+    state.messages.push({ role: 'assistant', content: text });
+
+    document.getElementById('input-zone').style.display = 'none';
+    state.done = true;
+
+    setTimeout(() => generateScorecard(), 1500);
+  } catch(e) {
+    showThinking(false);
+  }
+}
+
+async function streamInterviewerTurn(prompt) {
+  showThinking(true);
+  try {
+    const msgs = [
+      { role: 'system', content: KNOWLEDGE },
+      ...state.messages,
+      { role: 'user', content: prompt }
+    ];
+
+    const resp = await fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen/qwen3-8b:free',
+        max_tokens: 300,
+        messages: msgs
+      })
+    });
+    const data = await resp.json();
+    const text = data.choices?.[0]?.message?.content || 'Let me ask you something else.';
+    showThinking(false);
+    addTurn('interviewer', text);
+    state.messages.push({ role: 'assistant', content: text });
+  } catch(e) {
+    showThinking(false);
+    addTurn('interviewer', 'Tell me about your approach to platform engineering in regulated industries.');
+  }
+}
+
+async function generateScorecard() {
+  document.getElementById('interview').style.display = 'none';
+  document.getElementById('scorecard').style.display = 'block';
+
+  const avgScore = state.scores.length > 0 ? state.scores.reduce((a,b) => a+b, 0) / state.scores.length : 2;
+  const transcript = state.messages.map((m, i) => `${m.role === 'assistant' ? 'INTERVIEWER' : 'CANDIDATE'}: ${m.content}`).join('\n\n');
+
+  const scorecardPrompt = `You just completed a CTO interview. Based on this transcript, generate a hiring assessment.
+
+Transcript:
+${transcript}
+
+Average answer quality score: ${avgScore.toFixed(1)}/3.0
+
+Generate a JSON object with these exact fields:
+{
+  "verdict": "offer" | "reservations" | "second" | "pass",
+  "technical": 0-100,
+  "strategic": 0-100,
+  "leadership": 0-100,
+  "narrative": "2-3 sentence hiring committee summary written in third person as if by the interviewer",
+  "interviewer_rating": "Novice" | "Competent" | "Rigorous" | "Exceptional",
+  "interviewer_note": "1-2 sentences on the quality of the interviewer's questions"
+}
+
+Respond with ONLY valid JSON, no markdown, no explanation.`;
+
+  try {
+    const resp = await fetch(PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen/qwen3-8b:free',
+        max_tokens: 400,
+        messages: [{ role: 'user', content: scorecardPrompt }]
+      })
+    });
+    const data = await resp.json();
+    let text = data.choices?.[0]?.message?.content || '{}';
+    text = text.replace(/```json|```/g, '').trim();
+    const sc = JSON.parse(text);
+    renderScorecard(sc, avgScore);
+  } catch(e) {
+    renderScorecard({
+      verdict: 'reservations',
+      technical: Math.round(avgScore * 33),
+      strategic: Math.round(avgScore * 33),
+      leadership: Math.round(avgScore * 33),
+      narrative: 'The candidate demonstrated solid platform engineering knowledge with particular depth in governance automation. Further evaluation recommended.',
+      interviewer_rating: 'Competent',
+      interviewer_note: 'Questions covered the core technical areas but did not fully probe the strategic vision or leadership philosophy.'
+    }, avgScore);
+  }
+}
+
+function renderScorecard(sc, avgScore) {
+  const verdictMap = {
+    offer: { label: 'Offer Recommended', cls: 'verdict-offer' },
+    reservations: { label: 'Offer With Reservations', cls: 'verdict-reservations' },
+    second: { label: 'Second Interview Required', cls: 'verdict-second' },
+    pass: { label: 'Pass', cls: 'verdict-pass' }
+  };
+  const v = verdictMap[sc.verdict] || verdictMap.reservations;
+
+  document.getElementById('sc-title').textContent = 'Candidate Assessment';
+  document.getElementById('sc-verdict-badge').innerHTML = `<div class="verdict-badge ${v.cls}">${v.label}</div>`;
+
+  const ratingColors = { Novice: '#c0392b', Competent: '#b8860b', Rigorous: '#2c3e50', Exceptional: '#1a6b3a' };
+
+  document.getElementById('sc-body').innerHTML = `
+    <div class="scorecard-section">
+      <div class="scorecard-section-title">Evaluation Summary</div>
+      <p class="narrative-text">${sc.narrative || ''}</p>
+    </div>
+    <div class="scorecard-section">
+      <div class="scorecard-section-title">Dimension Scores</div>
+      ${renderScoreRow('Technical Credibility', sc.technical)}
+      ${renderScoreRow('Strategic Thinking', sc.strategic)}
+      ${renderScoreRow('Leadership Maturity', sc.leadership)}
+    </div>
+    <div class="scorecard-section">
+      <div class="scorecard-section-title">Interviewer Performance</div>
+      <div class="interviewer-grade">
+        <div class="interviewer-grade-label">Your interviewing was rated</div>
+        <div class="interviewer-grade-value" style="color:${ratingColors[sc.interviewer_rating] || '#2c3e50'}">${sc.interviewer_rating || 'Competent'}</div>
+        <div class="interviewer-grade-note">${sc.interviewer_note || 'Your questions covered the core areas of the candidate\'s work.'}</div>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-fill').forEach(el => {
+      el.style.width = el.dataset.target + '%';
+    });
+  }, 100);
+}
+
+function renderScoreRow(label, value) {
+  const pct = Math.min(Math.max(value || 0, 0), 100);
+  return `<div class="score-row">
+    <div class="score-label">${label}</div>
+    <div class="score-bar-wrap"><div class="score-bar-fill" data-target="${pct}" style="width:0%"></div></div>
+    <div class="score-val">${pct}</div>
+  </div>`;
+}
+
+function addTurn(role, content) {
+  const t = document.getElementById('transcript');
+  const div = document.createElement('div');
+  div.className = 'turn';
+  div.innerHTML = `
+    <div class="turn-role ${role}">${role === 'interviewer' ? PERSONAS[state.persona]?.name || 'Interviewer' : 'Brian Pelow'}</div>
+    <div class="turn-content ${role}">${formatText(content)}</div>
+  `;
+  t.appendChild(div);
+  div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function addBreakCharacter(content) {
+  const t = document.getElementById('transcript');
+  const div = document.createElement('div');
+  div.className = 'turn';
+  div.innerHTML = `
+    <div class="break-label">Out of character</div>
+    <div class="break-character">${formatText(content)}</div>
+  `;
+  t.appendChild(div);
+  div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function showSignal(score) {
+  const t = document.getElementById('transcript');
+  const last = t.lastElementChild;
+  if (!last) return;
+  const labels = { 3: ['strong', 'Strong signal'], 2: ['adequate', 'Adequate'], 1: ['thin', 'Thin'] };
+  const [cls, label] = labels[score] || labels[2];
+  const sig = document.createElement('div');
+  sig.className = 'signal-bar';
+  sig.innerHTML = `<div class="signal-dot ${cls}"></div><div class="signal-label">${label}</div>`;
+  last.appendChild(sig);
+}
+
+function showThinking(show) {
+  document.getElementById('thinking-indicator').style.display = show ? 'flex' : 'none';
+  if (show) document.getElementById('thinking-indicator').scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function formatText(text) {
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .split('\n\n').map(p => p.trim() ? '<p>' + p + '</p>' : '').join('');
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitAnswer(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+}
+
+function restart() {
+  document.getElementById('scorecard').style.display = 'none';
+  document.getElementById('transcript').innerHTML = '';
+  document.getElementById('input-zone').style.display = 'flex';
+  document.getElementById('landing').style.display = 'flex';
+}
+</script>
+</body>
+</html>

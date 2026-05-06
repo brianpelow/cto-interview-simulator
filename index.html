@@ -664,14 +664,14 @@ function updatePhaseIndicator() {
 }
 
 async function askFirstQuestion() {
-  const phaseNames = ['Opening', 'Technical Depth', 'Leadership', 'Strategic Vision', 'Closing'];
-  const prompt = `You are conducting a ${phaseNames[state.phase]} phase interview question. This is question ${state.totalQuestions + 1} overall.
-
-Persona: ${PERSONAS[state.persona].system}
-
-Ask a single interview question appropriate for the ${phaseNames[state.phase]} phase. The question should be specific, not generic. Reference the candidate's actual work where relevant. Do not explain what you are doing — just ask the question.`;
-
-  await streamInterviewerTurn(prompt);
+  const openings = {
+    board: "Before we get into the specifics of your work, I want to understand your read on the market. Where do you think regulated financial services engineering will be in three years -- and where will organizations that are behind on platform engineering end up?",
+    peer: "Walk me through orbit-platform. Why six stages? What would you have designed differently with hindsight?",
+    skeptic: "You have published four strategy documents arguing platform engineering is the prerequisite for AI in regulated industries. I have heard this argument before and watched it fail to deliver. Make the strongest case against your own thesis."
+  };
+  const question = openings[state.persona] || openings.peer;
+  addTurn("interviewer", question);
+  state.messages.push({ role: "assistant", content: question });
 }
 
 async function submitAnswer() {

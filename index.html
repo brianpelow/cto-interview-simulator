@@ -504,32 +504,32 @@ body {
 
 <!-- LANDING -->
 <div id="landing">
-  <div class="landing-eyebrow">Brian Pelow · Portfolio</div>
+  <div class="landing-eyebrow">Brian Pelow &middot; Portfolio</div>
   <h1 class="landing-title">The <em>Interview</em></h1>
   <div class="landing-rule"></div>
-  <p class="landing-sub">You are the interviewer. I am the candidate. Choose your approach — the questions adapt to your depth.</p>
+  <p class="landing-sub">You are the interviewer. I am the candidate. Choose your approach &mdash; the questions adapt to your depth.</p>
 
   <div class="persona-grid">
     <div class="persona-card board" onclick="startInterview('board')">
       <div class="persona-icon">&#x2663;</div>
       <div class="persona-name">The Board Member</div>
-      <div class="persona-role">Audit Committee · Risk Governance</div>
+      <div class="persona-role">Audit Committee &middot; Risk Governance</div>
       <div class="persona-desc">You represent institutional accountability. You care about regulatory posture, downside risk, and whether this person can talk to a CFO without losing the room.</div>
     </div>
     <div class="persona-card peer" onclick="startInterview('peer')">
       <div class="persona-icon">&#x2699;</div>
       <div class="persona-name">The Peer CTO</div>
-      <div class="persona-role">Technical Equal · Architecture Review</div>
+      <div class="persona-role">Technical Equal &middot; Architecture Review</div>
       <div class="persona-desc">You're evaluating a potential hire as a technical peer. You want to see architectural depth, intellectual honesty about trade-offs, and genuine conviction.</div>
     </div>
     <div class="persona-card skeptic" onclick="startInterview('skeptic')">
       <div class="persona-icon">&#x2020;</div>
       <div class="persona-name">The Skeptic</div>
-      <div class="persona-role">Unconvinced Board · Contrarian</div>
+      <div class="persona-role">Unconvinced Board &middot; Contrarian</div>
       <div class="persona-desc">You've seen too many platform engineering promises that didn't deliver. You'll push back on every answer. You want proof, not narrative.</div>
     </div>
   </div>
-  <div class="landing-note">5 phases · 10-15 minutes · Adaptive depth · Interviewer scorecard at the end</div>
+  <div class="landing-note">5 phases &middot; 10-15 minutes &middot; Adaptive depth &middot; Interviewer scorecard at the end</div>
 </div>
 
 <!-- INTERVIEW -->
@@ -580,7 +580,7 @@ const PERSONAS = {
   board: {
     name: 'The Board Member',
     color: '#2c3e50',
-    system: `You are a senior board member conducting a CTO interview. You represent the audit committee and risk governance. You care about regulatory posture, downside risk, business outcomes, and whether this candidate can communicate with a CFO. You are formal, precise, and focused on accountability. You do not care about code — you care about outcomes, governance, and whether this person can be trusted with the organization's technology risk.`
+    system: `You are a senior board member conducting a CTO interview. You represent the audit committee and risk governance. You care about regulatory posture, downside risk, business outcomes, and whether this candidate can communicate with a CFO. You are formal, precise, and focused on accountability. You do not care about code &mdash; you care about outcomes, governance, and whether this person can be trusted with the organization's technology risk.`
   },
   peer: {
     name: 'The Peer CTO',
@@ -764,7 +764,7 @@ Previous answer from candidate: "${answer}"
 
 ${followUpInstruction}
 
-Do not explain your scoring or reasoning. Just respond naturally as the interviewer with your next question or pushback. Keep it concise — one question or one pushback, not multiple.`;
+Do not explain your scoring or reasoning. Just respond naturally as the interviewer with your next question or pushback. Keep it concise &mdash; one question or one pushback, not multiple.`;
 
   if (score === 3 && !state.breakCharacterUsed && state.totalQuestions >= 6 && Math.random() > 0.7) {
     state.breakCharacterUsed = true;

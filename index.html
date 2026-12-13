@@ -601,10 +601,10 @@ PORTFOLIO: 31 repos, 428 tests, 21 nightly agents. github.com/brianpelow
 KEY REPOS:
 - orbit-platform: Production Services Control Plane. 6-stage governance (Trigger/Validate/Build/Scan/Register/Deploy). OPA policy engine. Policy-blocks-not-warns was a deliberate ADR decision. 5 ADRs. 26 tests.
 - cab-automation: Change Advisory Board automation. Risk scorer 0-100 using service tier, blast radius, error budget, change type, deploy window, incident history. AI-generated CAB packages. Mock ServiceNow. SOX ITGC CC6.1 compliance. 30 tests.
-- platform-conductor: Meta-orchestrator monitoring all agents. Governance scorecard Level 5/5, 96.4/100 across 22 repos. The 2 non-compliant repos are fintech-platform-reference (docs-only, no tests by design) and intentional structural exceptions.
+- platform-conductor: Meta-orchestrator monitoring all agents. Governance scorecard Level 5/5, 96.4/100 across the portfolio. The 2 non-compliant repos are fintech-platform-reference (docs-only, no tests by design) and intentional structural exceptions.
 - IncidentPilot: LangGraph multi-agent. TriageAgent, EscalationAgent, RunbookAgent, PostmortemAgent, CoordinatorAgent.
 - mcp-compliance-grc: SOC2/ISO27001/PCI-DSS control mapping via MCP.
-- ai-governance-framework: The replay imperative. Every AI decision needs: exact input state, model identity, inference parameters, raw output. Four actors demand it: regulator (SR 11-7), plaintiff attorney (spoliation doctrine), board, acquirer.
+- ai-governance-framework: The replay imperative. Every AI decision needs: exact input state, model identity, inference parameters, raw output. Four actors demand it: regulator (model risk management guidance: SR 26-2 / OCC Bulletin 2026-13, which replaced SR 11-7 on April 17, 2026 and places generative and agentic AI outside its scope), plaintiff attorney (spoliation doctrine), board, acquirer.
 
 STRATEGY DOCUMENTS (all boardroom-tested, unanimous A grades):
 1. integrated-strategy: Entry point. Most regulated institutions fail AI not because of wrong model but because they never built the organization, infrastructure, or record. Platform first.

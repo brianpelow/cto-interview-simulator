@@ -727,7 +727,7 @@ Respond with ONLY a single digit: 1, 2, or 3`;
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'qwen/qwen3-8b:free',
+        model: 'openrouter/free',
         max_tokens: 5,
         messages: [{ role: 'user', content: scoringPrompt }]
       })
@@ -788,7 +788,7 @@ Keep it to 2-3 sentences. Be genuine, not performative.`;
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'qwen/qwen3-8b:free',
+        model: 'openrouter/free',
         max_tokens: 150,
         messages: [{ role: 'user', content: prompt }]
       })
@@ -821,7 +821,7 @@ Give a brief closing response (1-2 sentences) that signals the interview is conc
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'qwen/qwen3-8b:free',
+        model: 'openrouter/free',
         max_tokens: 100,
         messages: [{ role: 'user', content: prompt }]
       })
@@ -854,7 +854,7 @@ async function streamInterviewerTurn(prompt) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'qwen/qwen3-8b:free',
+        model: 'openrouter/free',
         max_tokens: 300,
         messages: msgs
       })
@@ -902,7 +902,7 @@ Respond with ONLY valid JSON, no markdown, no explanation.`;
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'qwen/qwen3-8b:free',
+        model: 'openrouter/free',
         max_tokens: 400,
         messages: [{ role: 'user', content: scorecardPrompt }]
       })

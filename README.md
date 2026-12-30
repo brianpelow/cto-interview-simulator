@@ -30,7 +30,7 @@ Nobody expects to be evaluated as the interviewer.
 Five phases, 10-15 questions, fully adaptive:
 
 - Phase 1: Opening -- conviction and philosophy
-- Phase 2: Technical depth -- orbit-platform, cab-automation, governance scorecard
+- Phase 2: Technical depth -- image-governance-pipeline, cab-automation, governance scorecard
 - Phase 3: Leadership -- talent decisions, non-negotiables under pressure
 - Phase 4: Strategic vision -- the platform thesis, the replay imperative
 - Phase 5: Closing pressure -- the unanswerable question (data versioning for RAG replay)

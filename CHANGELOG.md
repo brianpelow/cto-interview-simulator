@@ -4,6 +4,14 @@ Earlier history is in the git log.
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Fixed
+- The facts behind the interview were from May: repository and test counts, a LangGraph claim, a wrong control reference and the first versions of the strategy documents.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+
 ## 2026-12-13
 
 ### Changed
